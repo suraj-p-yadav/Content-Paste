@@ -1,6 +1,7 @@
 import React from 'react'
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom'
+import "./Home.css"
 
 const ViewPaste = () => {
 
@@ -9,10 +10,11 @@ const ViewPaste = () => {
     const paste = allPastes.filter((p) => p._id ===id )[0];
     console.log("Final paste :", paste)
     return (
-        <div>
+        <div id='home-container'>
             <div className='flex flex-row gap-7 place-content-between '>
                 <input
-                    className='p-2 rounded-xl border-2 pl-4 mt-2 min-w-150'
+                    id='view-input'
+                    className='p-2 rounded-xl border-2 pl-4 mt-2'
                     type='text'
                     placeholder='Enter the title here'
                     value={paste.title}
@@ -29,8 +31,9 @@ const ViewPaste = () => {
                 </button> */}
             </div>
             <div className='mt-4'>
-                <textarea
-                    className='p-2 pl-4 rounded-xl border-2 mt-2 min-w-150'
+                <textarea 
+                    id='content-container'
+                    className='p-2 pl-4 rounded-xl border-2 mt-2 '
                     value={paste.content}
                     placeholder='Enter the content'
                     disabled

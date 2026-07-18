@@ -1,0 +1,40 @@
+@media (min-width:820px){
+    #home-container{
+        width: 50rem;
+    }
+    #paste-search{
+        margin-top: 2rem;
+        width: 50rem;
+    }
+}
+@media (max-width:600px){
+    #paste-container{
+        display: flex;
+        justify-content: center;
+        padding-left: 10%;
+    }
+    #nav-container{
+        padding-left: 1rem;
+    }
+}
+#paste-search{
+        width: 20rem;
+    }
+
+#input{
+    margin-top: 1.5rem;
+    width: 70%;
+}
+#enter-btn{
+    margin-top: 1.5rem;
+}
+#view-input{
+    margin-top: 1.5rem;
+    width: 100%;
+}
+#content-container{
+    width: 100%;
+}
+#paste-search{
+    margin-top: 2rem;
+}

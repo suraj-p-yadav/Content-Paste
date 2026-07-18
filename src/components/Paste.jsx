@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { removeFromPastes } from '../redux/pasteSlice';
 import toast from 'react-hot-toast';
 import { NavLink } from 'react-router-dom';
+import "./Home.css"
 
 const Paste = () => {
 
@@ -39,14 +40,16 @@ const Paste = () => {
     };
 
     return (
-        <div>
+        <div >
             <input
-                className=' p-2 rounded-xl border-2 pl-4 mt-4 min-w-150 '
+                id='paste-search'
+                className=' p-2 rounded-xl border-2 pl-4 mt-4  '
                 type='text'
                 placeholder='Search'
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
             />
+            <div id='paste-container'>
             <div className='pt-3 border lex flex-col m-8'>
                 <h1 className='font-bold'>All Paste</h1>
                 {
@@ -56,18 +59,18 @@ const Paste = () => {
                             return (
                                 <div className=''>
                                     <div className='border m-8'>
-                                        <div className=' min-w-150 flex p-4'>
-                                            <div className='w-[90%] border p-2'>
+                                        <div className='  '>
+                                            <div className=' border p-2'>
                                                 <div >
                                                     <h2>{paste.title}</h2>
                                                 </div>
-                                                <div>
+                                                <div className='min-h-50 mt-6 text-gray-300'>
                                                     {paste.content}
                                                 </div>
                                             </div>
-                                            <div className='flex flex-col gap-2 top-border p-3  place-content-evenly'>
+                                            <div className='flex gap-2 border-b p-3 w-full  place-content-center'>
                                                 <button
-                                                    className='border text-black bg-gray-400 hover:bg-gray-100 rounded-2xl pl-2 pr-2'
+                                                    className=' text-white hover:text-black hover:bg-gray-100 bg-gray-400 border rounded-2xl pl-2 pr-2'
                                                 >
                                                     <NavLink to={`/?pasteId=${paste._id}`}
                                                     >
@@ -75,7 +78,7 @@ const Paste = () => {
                                                     </NavLink>
                                                 </button>
                                                 <button
-                                                    className=' text-black hover:bg-gray-100 bg-gray-400 border rounded-2xl pl-2 pr-2'
+                                                    className=' text-white hover:text-black hover:bg-gray-100 bg-gray-400 border rounded-2xl pl-2 pr-2'
                                                 >
                                                     <NavLink to={`/pastes/${paste?._id}`}>
                                                         View
@@ -86,21 +89,21 @@ const Paste = () => {
                                                         navigator.clipboard.writeText(paste?.content)
                                                         toast.success("Copie to Clipboard")
                                                     }}
-                                                    className=' text-black hover:bg-gray-100 bg-gray-400 border rounded-2xl pl-2 pr-2'
+                                                    className=' text-white hover:text-black hover:bg-gray-100 bg-gray-400 border rounded-2xl pl-2 pr-2'
                                                 >Copy</button>
                                                 <button
                                                     onClick={() => handleDelete(paste?._id)}
-                                                    className='border hover:bg-gray-100 text-black bg-gray-400 rounded-2xl pl-2 pr-2'>
+                                                    className='border hover:bg-gray-100 text-white hover:text-black bg-gray-400 rounded-2xl pl-2 pr-2'>
                                                     Delete
                                                 </button>
                                                 <button
                                                     onClick={handleShare}
-                                                    className='border  text-black bg-gray-400 rounded-2xl pl-2 pr-2'>
+                                                    className='border hover:bg-gray-100 hover:text-black  text-white bg-gray-400 rounded-2xl pl-2 pr-2'>
                                                     Share
                                                 </button>
                                             </div>
                                         </div>
-                                        <div className='p-2'>
+                                        <div className='p-2 text-gray-500'>
                                             {paste.createdAt}
                                         </div>
                                     </div>
@@ -109,6 +112,7 @@ const Paste = () => {
                         }
                     )
                 }
+            </div>
             </div>
         </div>
     )
