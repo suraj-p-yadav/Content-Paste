@@ -57,7 +57,7 @@ const Paste = () => {
                     filteredData.map(
                         (paste) => {
                             return (
-                                <div className=''>
+                                <div id=''>
                                     <div className='border m-8'>
                                         <div className='  '>
                                             <div className=' border p-2'>

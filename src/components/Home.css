@@ -11,16 +11,20 @@
     #paste-container{
         display: flex;
         justify-content: center;
-        padding-left: 10%;
+        margin-left: 5%;
+        width: unset !important;
     }
     #nav-container{
         padding-left: 1rem;
     }
 }
+#paste-container{
+    width: 50rem;
+}
+
 #paste-search{
         width: 20rem;
-    }
-
+}
 #input{
     margin-top: 1.5rem;
     width: 70%;
