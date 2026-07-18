@@ -97,7 +97,7 @@ const Paste = () => {
                                                     Delete
                                                 </button>
                                                 <button
-                                                    onClick={handleShare(paste)}
+                                                    onClick={()=>handleShare(paste)}
                                                     className='border hover:bg-gray-100 hover:text-black  text-white bg-gray-400 rounded-2xl pl-2 pr-2'>
                                                     Share
                                                 </button>
